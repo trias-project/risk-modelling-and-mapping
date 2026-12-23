@@ -129,7 +129,7 @@ basis_of_record <- c(
 
 #Time period
 year_begin <- 1971
-year_end <- 2025
+year_end <- 2026
 
 #Only georeferenced points
 hasCoordinate <- TRUE
