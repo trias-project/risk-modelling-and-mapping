@@ -148,7 +148,7 @@ gbif_download_key <-  rgbif::occ_download(
   pred_gte("year", year_begin),
   pred_lte("year", year_end),
   pred("hasCoordinate", hasCoordinate),
-  pred("occurrenceStatus", "PRESENT"),
+  pred("occurrenceStatus", "DETECTED"),
   pred("hasGeospatialIssue", FALSE), #Remove default geospatial issues
   pred_or(
     pred_lte("coordinateUncertaintyInMeters",5000),
