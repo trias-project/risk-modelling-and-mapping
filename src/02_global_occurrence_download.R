@@ -174,7 +174,7 @@ gbif_download_key <- metadata$key
 data.path <- here::here("data", gbif_download_key)
 unzip(paste0(data.path,".zip"),exdir = data.path, overwrite = TRUE)
 global <- as.data.frame(data.table::fread(paste0(data.path,"/occurrence.txt"),
-                                          select=c("acceptedTaxonKey","acceptedScientificName", "decimalLatitude", "decimalLongitude", "kingdom", "phylum", "class","order", "genus", "coordinateUncertaintyInMeters", "identificationVerificationStatus"),
+                                          select=c("acceptedTaxonKey","acceptedScientificName", "decimalLatitude", "decimalLongitude", "kingdom", "phylum", "class","order", "genus","species", "coordinateUncertaintyInMeters", "identificationVerificationStatus"),
                                           header = TRUE))
 
 
@@ -282,7 +282,9 @@ identificationVerificationStatus_to_discard <- c( "unverified",
                                                   "probable",
                                                   "unconfirmed - not reviewed",
                                                   "validation requested",
-                                                  "unconfirmed - plausible")
+                                                  "unconfirmed - plausible",
+                                                  "verification required",
+                                                  "unknown")
 
 #enter value for max coordinate uncertainty in meters, default = 5000
 #Reasoning: there are several invasive species datasets with default uncertainty of 5km
