@@ -129,7 +129,7 @@ basis_of_record <- c(
 
 #Time period
 year_begin <- 1971
-year_end <- 2025
+year_end <- 2026
 
 #Only georeferenced points
 hasCoordinate <- TRUE
@@ -148,7 +148,7 @@ gbif_download_key <-  rgbif::occ_download(
   pred_gte("year", year_begin),
   pred_lte("year", year_end),
   pred("hasCoordinate", hasCoordinate),
-  pred("occurrenceStatus", "PRESENT"),
+  pred("occurrenceStatus", "DETECTED"),
   pred("hasGeospatialIssue", FALSE), #Remove default geospatial issues
   pred_or(
     pred_lte("coordinateUncertaintyInMeters",5000),
@@ -174,7 +174,7 @@ gbif_download_key <- metadata$key
 data.path <- here::here("data", gbif_download_key)
 unzip(paste0(data.path,".zip"),exdir = data.path, overwrite = TRUE)
 global <- as.data.frame(data.table::fread(paste0(data.path,"/occurrence.txt"),
-                                          select=c("acceptedTaxonKey","acceptedScientificName", "decimalLatitude", "decimalLongitude", "kingdom", "phylum", "class","order", "genus", "coordinateUncertaintyInMeters", "identificationVerificationStatus"),
+                                          select=c("acceptedTaxonKey","acceptedScientificName", "decimalLatitude", "decimalLongitude", "kingdom", "phylum", "class","order", "genus","species", "coordinateUncertaintyInMeters", "identificationVerificationStatus"),
                                           header = TRUE))
 
 
@@ -282,7 +282,9 @@ identificationVerificationStatus_to_discard <- c( "unverified",
                                                   "probable",
                                                   "unconfirmed - not reviewed",
                                                   "validation requested",
-                                                  "unconfirmed - plausible")
+                                                  "unconfirmed - plausible",
+                                                  "verification required",
+                                                  "unknown")
 
 #enter value for max coordinate uncertainty in meters, default = 5000
 #Reasoning: there are several invasive species datasets with default uncertainty of 5km
